@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  url_api: 'https://control-escolar-desit-apiv2.onrender.com'
+  url_api: 'https://web-movil-escolar-api-aei2.onrender.com'
 };
