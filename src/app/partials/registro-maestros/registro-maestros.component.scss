@@ -3,20 +3,23 @@
    ========================= */
 
 /* Wrapper principal con fondo */
+:host {
+  display: block;
+  width: 100%;
+}
+
 .wrapper {
   width: 100%;
-  min-height: 100vh;
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: flex-start;
-  background-color: #fff;
+  background-color: transparent;
 }
 
 /* Sección de registro */
 .section-registro {
-  width: 90%;
-  height: 100%;
+  width: min(900px, 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -30,18 +33,18 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  padding-top: 2.5rem;
-  gap: 2.2rem;
-  background: #fff;
+  padding-top: 0.5rem;
+  gap: 1.4rem;
+  background: transparent;
 }
 
 /* Títulos */
 .title-user {
-  font-size: 28px;
+  font-size: 24px;
   text-align: left;
-  font-family: Nexa-Bold;
+  font-family: Nexa-Bold, Arial, sans-serif;
   letter-spacing: 2px;
-  color: #231F20;
+  color: #111827;
   text-transform: capitalize;
   opacity: 1;
   white-space: nowrap; /* Evita que se divida en dos líneas */
@@ -51,9 +54,9 @@
 .title-materias {
   font-size: 16px;
   text-align: left;
-  font-family: Nexa;
+  font-family: Nexa, Arial, sans-serif;
   letter-spacing: 2px;
-  color: #231F20;
+  color: #111827;
   opacity: 1;
 }
 
@@ -70,16 +73,15 @@
 
 /* Estilo de los campos de formulario */
 mat-form-field {
-  width: 90% !important;
-  margin-left: 5%;
-  height: 48px !important;
+  width: 100% !important;
+  margin-left: 0;
   text-align: left !important;
 }
 
 /* Sección de botones */
 .section-buttons {
-  width: 90%;
-  margin-left: 5%;
+  width: 100%;
+  margin-left: 0;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -91,12 +93,12 @@ mat-form-field {
 .btn-primary {
   width: 208px;
   height: 48px;
-  background-color: #0092B8 !important;
-  border-color: #0092B8 !important;
+  background-color: #005f86 !important;
+  border-color: #005f86 !important;
   border-radius: 8px !important;
   opacity: 1;
   text-align: center;
-  font-family: Nexa-Bold;
+  font-family: Nexa-Bold, Arial, sans-serif;
   font-size: 16px;
   font-weight: bold;
   letter-spacing: 0px;
@@ -106,8 +108,8 @@ mat-form-field {
 
 /* Hover del botón primario */
 .btn-primary:hover {
-  background-color: #017895 !important;
-  border-color: #017895 !important;
+  background-color: #004a6b !important;
+  border-color: #004a6b !important;
 }
 
 /* Botón de eliminación */
@@ -117,7 +119,7 @@ mat-form-field {
   border-radius: 8px !important;
   opacity: 1;
   text-align: center;
-  font-family: Nexa-Bold;
+  font-family: Nexa-Bold, Arial, sans-serif;
   font-size: 16px;
   font-weight: bold;
   letter-spacing: 0px;
@@ -137,13 +139,13 @@ mat-form-field {
 /* Cambiar el color de fondo y borde cuando el checkbox está seleccionado */
 ::ng-deep .mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__background,
 ::ng-deep .mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__ripple {
-  background-color: #0092B8 !important; /* Fondo azul cuando está seleccionado */
-  border-color: #0092B8 !important; /* Borde azul cuando está seleccionado */
+  background-color: #005f86 !important; /* Fondo azul cuando está seleccionado */
+  border-color: #005f86 !important; /* Borde azul cuando está seleccionado */
 }
 
 /* Cambiar el color de la caja de verificación (cuando está en focus) */
 ::ng-deep .mat-mdc-checkbox:focus .mdc-checkbox__background {
-  border-color: #1565C0 !important; /* Color del borde cuando el checkbox tiene focus */
+  border-color: #004a6b !important; /* Color del borde cuando el checkbox tiene focus */
 }
 
 /* Aumentar el tamaño del checkbox */
@@ -159,14 +161,14 @@ mat-form-field {
 
 /* Estilo cuando se pasa el mouse (hover) sobre el checkbox */
 ::ng-deep .mat-mdc-checkbox:hover .mdc-checkbox__background {
-  background-color: rgba(0, 146, 184, 0.1); /* Fondo suave al pasar el ratón */
+  background-color: rgba(0, 95, 134, 0.1); /* Fondo suave al pasar el ratón */
 }
 
 /* Estilo para el texto del label */
 .d-checkbox-nombre {
   margin-top: 0.4rem;
   font-size: 1rem; /* Aumentar el tamaño de la fuente */
-  color: #231F20; /* Color del texto */
+  color: #111827; /* Color del texto */
   font-weight: 500;
   transition: color 0.3s ease; /* Suaviza el cambio de color */
 }

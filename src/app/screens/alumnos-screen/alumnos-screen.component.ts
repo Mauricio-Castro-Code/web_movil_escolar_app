@@ -26,7 +26,6 @@ export class AlumnosScreenComponent implements OnInit {
     'email',
     'fecha_nacimiento',
     'telefono',
-    'curp',
     'rfc',
     'ocupacion',
     'editar',

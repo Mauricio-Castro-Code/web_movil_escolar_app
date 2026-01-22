@@ -1,140 +1,108 @@
-/* ============================================================
-   AJUSTES GENERALES DEL SIDEBAR Y LAYOUT
-   ============================================================ */
+// Graficas screen modernizado sin tocar la logica
+:host {
+  display: block;
+  font-family: Nexa, Arial, sans-serif;
+  --graficas-ink: #0f172a;
+  --graficas-muted: #4b5563;
+  --graficas-card: #ffffff;
+  --graficas-line: #e2e8f0;
+  --graficas-accent: #00b5e2;
+  --graficas-accent-dark: #005f86;
+  --graficas-bg: #f3f6fb;
+  --graficas-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
 
-$sidebar-width: 220px;
-
-/* Sidebar visible en desktop */
 .main-content-graficas {
-  margin-left: $sidebar-width;
+  margin-left: 220px;
   transition: margin-left 0.3s ease;
+}
 
-  @media (max-width: 991px) {
+@media (max-width: 991px) {
+  .main-content-graficas {
     margin-left: 0;
   }
 }
 
-.wrapper {
+.graficas-shell {
   min-height: 100vh;
-  transition: margin-left 0.3s ease;
-
-  @media (max-width: 991px) {
-    margin-left: 0;
-  }
+  padding: clamp(24px, 3vw, 48px);
+  background:
+    radial-gradient(700px 420px at 8% 0%, rgba(0, 181, 226, 0.15), transparent 60%),
+    linear-gradient(180deg, #f9fbff 0%, var(--graficas-bg) 100%);
+  color: var(--graficas-ink);
 }
 
-/* ============================================================
-   ESTRUCTURA BASE
-   ============================================================ */
-
-.section-home,
-.body-home {
-  width: 100%;
+.graficas-hero {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-/* ============================================================
-   CONTENEDOR GENERAL
-   ============================================================ */
-
-.container {
-  width: 100%;
-  max-width: 100%;
-  padding: 0 1.5rem;
-
-  @media (max-width: 576px) {
-    padding: 0 0.8rem;
-  }
+.graficas-title h1 {
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem);
+  margin: 0;
+  line-height: 1.15;
+  color: var(--graficas-ink);
 }
 
-/* ============================================================
-   TIPOGRAFÍA RESPONSIVA
-   ============================================================ */
-
-.title-perfil {
-  font-family: Nexa-Bold;
-  text-transform: capitalize;
-  font-size: clamp(1.6rem, 2.3vw, 2.4rem);
+.graficas-title p {
+  margin: 6px 0 0 0;
+  font-size: 1rem;
+  color: var(--graficas-muted);
 }
 
-.title-table {
-  font-family: Nexa-Bold;
-  text-transform: capitalize;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
+.graficas-card {
+  background: var(--graficas-card);
+  border-radius: 18px;
+  box-shadow: var(--graficas-shadow);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: clamp(16px, 2vw, 28px);
+  margin-bottom: 24px;
 }
 
-/* ============================================================
-   ALERTA DECORATIVA
-   ============================================================ */
-
-.alert-primary {
-  border-radius: 10px;
-  padding: 1em;
+.card-header {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--graficas-line);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
 }
 
-/* ============================================================
-   GRID PARA GRÁFICAS – VERSIÓN MEJORADA
-   ============================================================ */
+.card-header h2 {
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
+  margin: 0 0 4px 0;
+  color: var(--graficas-ink);
+}
+
+.card-header p {
+  margin: 0;
+  color: var(--graficas-muted);
+  font-size: 0.95rem;
+}
 
 .graph-section,
 .user-section {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 2rem; /* Aumentado para aire visual */
+  gap: 2rem;
   width: 100%;
-  margin-bottom: 3rem;
-
-  /* Mobile */
-  @media (max-width: 576px) {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-
-  /* Tablet Vertical / Horizontal (768×1024 y 1024×768) */
-  @media (min-width: 577px) and (max-width: 1024px) {
-    grid-template-columns: 1fr; /* Una gráfica por fila */
-    gap: 2.5rem; /* Más aire para gráficas más grandes */
-  }
-
-  /* Desktop grande */
-  @media (min-width: 1440px) {
-    gap: 3rem;
-    grid-template-columns: repeat(2, 1fr); /* Dos gráficas grandes por fila */
-  }
 }
-
-/* ============================================================
-   CONTENEDOR DE CADA GRÁFICA
-   ============================================================ */
 
 .graph {
   width: 100%;
-  max-width: 620px; /* Aumentado respecto a versión anterior */
   margin: 0 auto;
-  padding: 1.5rem 0.8rem;
+  padding: 1.5rem 1rem;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.2);
   display: flex;
   justify-content: center;
   align-items: center;
-
-  /* Tablet 768×1024 – hacer gráficas más grandes */
-  @media (min-width: 577px) and (max-width: 1024px) {
-    max-width: 90vw;   /* Se expanden casi al ancho completo */
-    padding: 2rem 0.8rem;
-  }
-
-  /* Desktop 1440 – hacerlas más llamativas */
-  @media (min-width: 1440px) {
-    max-width: 750px; /* Aumentadas en desktop */
-    padding: 2rem 1rem;
-  }
 }
-
-/* ============================================================
-   CANVAS RESPONSIVO (Chart.js)
-   ============================================================ */
 
 canvas {
   width: 100% !important;
@@ -142,34 +110,21 @@ canvas {
   max-width: 100%;
   min-height: 260px;
   display: block;
-
-  /* Tablet */
-  @media (min-width: 577px) and (max-width: 1024px) {
-    min-height: 360px; /* Más altura = más impacto visual */
-  }
-
-  /* Desktop amplio */
-  @media (min-width: 1440px) {
-    min-height: 420px; /* Gráficas más grandes */
-  }
 }
 
-/* ============================================================
-   PREVENCIÓN DE OVERFLOW EN IOS
-   ============================================================ */
+@media (max-width: 700px) {
+  .graficas-shell {
+    padding: 20px;
+  }
 
-body,
-html {
-  overflow-x: hidden;
-}
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-/* ============================================================
-   PANTALLAS ULTRA PEQUEÑAS
-   ============================================================ */
-
-@media (max-width: 350px) {
-  .graph {
-    max-width: 96vw;
-    padding: 0.5rem 0;
+  .graph-section,
+  .user-section {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
   }
 }

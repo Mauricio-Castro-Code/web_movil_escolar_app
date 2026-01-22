@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { FacadeService } from 'src/app/services/facade.service';
 
 @Component({
-  selector: 'app-login-screen',
+  selector: 'login-screen.component',
   templateUrl: './login-screen.component.html',
   styleUrls: ['./login-screen.component.scss']
 })

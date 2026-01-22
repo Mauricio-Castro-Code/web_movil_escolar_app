@@ -1,142 +1,252 @@
-.wrapper {
-  margin: 0;
+// Estilos base iguales al login
+:host {
+  display: block;
   min-height: 100vh;
-  width: 100%;
-  background-image: url('/assets/images/fondo-azul.jpg');
-  background-position: center;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --brand-blue-dark: #005f86;
+  --brand-blue-light: #00b5e2;
+  --brand-gray: #6d6e71;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Background */
+.background-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.background-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/images/bibliotecacentral.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
-body {
-  padding: 0 !important;
-  margin: 0 !important;
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Content Container */
+.content {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-image {
+  height: 40px;
+  width: auto;
+  border-radius: 4px;
+}
+
+.logo-text {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.social-link {
+  color: #ffffff;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-link:hover {
+  opacity: 1;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  gap: 1.5rem;
+}
+
+/* Mitec Logo */
+.mitec-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.mitec-bars {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.bar {
+  width: 24px;
+  height: 80px;
+  border-radius: 12px;
+}
+
+.bar-blue-dark {
+  background-color: #005F86; /* Pantone 302 C */
+}
+
+.bar-white {
+  background-color: #ffffff;
+}
+
+.bar-blue-light {
+  background-color: #00B5E2; /* Pantone 306 C */
+}
+
+.bar-gray {
+  background-color: #6D6E71; /* Gris lobo */
+}
+
+.mitec-text {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.mi {
+  color: var(--brand-blue-light);
+}
+
+.tec {
+  color: #ffffff;
+}
+
+/* Welcome Title */
+.welcome-title {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Registration Panel */
+.registration-panel {
+  width: min(980px, 100%);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 24px;
+  padding: clamp(16px, 2vw, 28px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6px);
 }
 
 .reg-shell {
   display: grid;
   gap: 20px;
-  padding: clamp(16px, 3vw, 28px);
 }
 
-/* Tarjeta de selección de rol */
+/* Role card */
 .role-card {
-  width: min(100%, 980px);
-  margin-inline: auto;
-
-  .role-card-header {
-    // width: 100%;
-    // height: auto;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 4px;
-    padding-bottom: 8px;
-  }
-
-  .actions-header-colum {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 2px;
-    width: 100%;
-  }
-
-
-  .role-row {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-    margin-top: 12px;
-  }
-
-  .role-pill {
-    display: inline-flex;
-    justify-content: center;
-    text-align: center;
-    padding: 6px 10px;
-  }
-
-  .title-card {
-    width: 100%;
-    font-family: Nexa-Bold, Arial, sans-serif;
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    /* ~22–32px */
-    margin-bottom: 0.25rem;
-  }
-
-  .subtitle-card {
-    width: 100%;
-    font-family: Nexa-Light, Arial, sans-serif;
-    font-size: clamp(1rem, 0.8rem + 0.5vw, 1.25rem);
-    /* ~16–20px */
-    color: #000000;
-    margin-top: 1rem;
-  }
-
-  .text-radio {
-    width: 100%;
-    font-size: 1.25rem;
-    font-family: Nexa, Arial, sans-serif;
-    color: #000000;
-  }
+  background: transparent;
+  box-shadow: none;
 }
 
-/* Botón regresar */
-.back-btn {
-  width: min(100%, 980px);
-  margin-inline: auto;
+.role-card-header {
   display: flex;
+  flex-direction: row;
   justify-content: flex-start;
-}
-
-.back-btn button {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  text-transform: none;
-  font-weight: 500;
-  border-radius: 8px;
-  padding-inline: 14px;
+  gap: 4px;
+  padding-bottom: 8px;
 }
 
-/* Área de formularios */
-.forms-area {
-  width: min(100%, 980px);
-  margin-inline: auto;
-}
-
-/* Contenedor con el mismo ancho que .role-card y .forms-area */
-.actions-row {
-  //width: min(100%, 980px);
-  margin: 8px auto 0;
-  /* centra el contenedor como la card */
+.actions-header-colum {
   display: flex;
-  justify-content: flex-end;
-  /* botón a la derecha */
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
 }
 
-/* Botón minimal y consistente con la UI */
-.back-btn {
+.role-row {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 12px;
+}
+
+.role-pill {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-transform: none;
-  /* no todo en mayúsculas */
-  font-weight: 500;
-  border-radius: 10px;
-  /* mismo radio suave */
-  padding-inline: 14px;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 10px;
 }
 
+.title-card {
+  width: 100%;
+  font-family: Nexa-Bold, Arial, sans-serif;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  margin-bottom: 0.25rem;
+  color: #111827;
+}
+
+.subtitle-card {
+  width: 100%;
+  font-family: Nexa-Light, Arial, sans-serif;
+  font-size: clamp(1rem, 0.8rem + 0.5vw, 1.25rem);
+  color: #1f2937;
+  margin-top: 1rem;
+}
+
+.text-radio {
+  width: 100%;
+  font-size: 1.1rem;
+  font-family: Nexa, Arial, sans-serif;
+  color: #111827;
+}
+
+/* Boton regresar */
 .actions-row {
-  //width: min(100%, 980px);
   margin: 8px auto 0;
   display: flex;
   justify-content: flex-end;
@@ -153,14 +263,15 @@ body {
   width: auto !important;
   height: auto !important;
   font-size: 1.9rem;
-  color: #0092B8;
+  color: var(--brand-blue-dark);
 }
 
-/* =========================
-   Estilos para el mat-radio-button con MDC
-   ========================= */
+/* Area de formularios */
+.forms-area {
+  width: 100%;
+}
 
-/* Estilo para el icono dentro del radio button */
+/* Estilos Material Radio */
 .mat-icon {
   width: 100%;
   height: 100%;
@@ -169,32 +280,27 @@ body {
 ::ng-deep .mat-mdc-radio-button mat-icon {
   text-align: center;
   font-size: 2.5rem;
-  /* Tamaño del ícono */
-  color: #0092B8;
-  /* Color del ícono */
+  color: var(--brand-blue-dark);
   transition: color 0.3s ease;
-  /* Suaviza el cambio de color */
 }
 
-/* Cambio de color del ícono cuando está seleccionado */
 ::ng-deep .mat-mdc-radio-button:hover mat-icon {
-  color: #0092B8;
-  /* Color más oscuro en el ícono cuando se pasa el ratón */
+  color: var(--brand-blue-dark);
 }
 
 ::ng-deep .mat-mdc-radio-button .mdc-form-field {
-  color: #231F20;
+  color: #231f20;
   font-family: Nexa;
   font-size: 20px;
 }
 
 ::ng-deep .mat-mdc-radio-button.mat-accent {
-  --mdc-radio-selected-focus-icon-color: #0092B8;
-  --mdc-radio-selected-hover-icon-color: #0092B8;
-  --mdc-radio-selected-icon-color: #0092B8;
-  --mdc-radio-selected-pressed-icon-color: #0092B8;
+  --mdc-radio-selected-focus-icon-color: var(--brand-blue-dark);
+  --mdc-radio-selected-hover-icon-color: var(--brand-blue-dark);
+  --mdc-radio-selected-icon-color: var(--brand-blue-dark);
+  --mdc-radio-selected-pressed-icon-color: var(--brand-blue-dark);
   --mat-radio-ripple-color: #000;
-  --mat-radio-checked-ripple-color: #0092B8;
+  --mat-radio-checked-ripple-color: var(--brand-blue-dark);
 }
 
 ::ng-deep .mdc-radio {
@@ -208,52 +314,92 @@ body {
   will-change: opacity, transform, border-color, color;
 }
 
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  color: #ffffff;
+}
 
-/* =========================
-   Ajustes para la vista móvil (≤700px)
-   ========================= */
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
 
+.footer-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.footer-link:hover {
+  opacity: 0.8;
+}
+
+.copyright {
+  font-size: 0.875rem;
+}
+
+.copyright-link {
+  color: var(--brand-blue-light);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.copyright-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
 @media (max-width: 700px) {
-
-  //Este selector me ayuda a modificar el ancho del label del radio button
   ::ng-deep .mdc-label {
     width: 180px;
   }
 
-  .role-card {
-    padding: 15px;
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
   }
 
-  .role-row {
-    flex-direction: row;
-    /* Alinea los radio buttons verticalmente */
-    gap: 10px;
+  .social-icons {
+    gap: 0.75rem;
   }
 
-  .role-pill {
-    font-size: 1rem;
-    padding: 8px 12px;
+  .main-content {
+    padding: 1rem;
   }
 
-  /* Títulos centrados y con más espacio */
-  .title-perfil {
+  .registration-panel {
+    padding: 16px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 1rem;
     text-align: center;
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    /* ~22–32px */
-    line-height: 1.2;
-    margin-bottom: 0.5rem;
+    padding: 1rem;
   }
 
-  .title-table {
-    text-align: center;
-    font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.25rem);
-    /* ~24–36px */
-    line-height: 1.25;
-    margin-top: 0.5rem;
+  .footer-links {
+    gap: 1rem;
   }
 
-  .mat-radio-button {
+  .bar {
+    width: 20px;
+    height: 60px;
+  }
+
+  .mitec-text {
+    font-size: 2rem;
+  }
+
+  .welcome-title {
     font-size: 1rem;
   }
-
 }
